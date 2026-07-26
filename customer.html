@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="amber">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisha's 7-Star Gourmet Bistro & Lounge | VIP Guest Portal</title>
+  <!-- Google Fonts: Cinzel + Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      display: block;
+      background: var(--bg-primary);
+    }
+    .customer-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .customer-header {
+      background: linear-gradient(135deg, rgba(212,175,55,0.25) 0%, rgba(7,7,9,0.92) 100%), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&auto=format&fit=crop&q=80') center/cover no-repeat;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 3.5rem 2rem;
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .customer-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 7, 9, 0.72);
+      z-index: 1;
+    }
+    .customer-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    .customer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .customer-nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.7rem 1.4rem;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .customer-nav-btn:hover, .customer-nav-btn.active {
+      background: var(--gold-gradient);
+      color: #070709;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .michel-star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-gradient);
+      color: #070709;
+      padding: 0.3rem 0.9rem;
+      border-radius: 99px;
+      font-weight: 900;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="customer-container">
+    <!-- Top Utility Bar for 7-Star Customer Page -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-crown"></i> 7-STAR MICHELIN HOTEL & BISTRO
+      </div>
+      <!-- Theme Switcher Combination Button -->
+      <button class="btn-secondary btn-sm" id="cust-theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-sun"></i> Royal Ivory / Night Mode
+      </button>
+    </div>
+
+    <!-- Standalone Customer Header Banner -->
+    <header class="customer-header">
+      <div class="customer-header-content">
+        <div class="michel-star-badge">
+          <span>⭐⭐⭐⭐⭐ 7-STAR MICHELIN EXPERIENCE</span>
+        </div>
+        <div style="width: 100px; height: 100px; border-radius: 24px; border: 3px solid var(--primary); background: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=200&auto=format&fit=crop&q=80') center/cover; margin: 0 auto 1rem auto; box-shadow: var(--shadow-md);"></div>
+        <h1 style="font-size: 2.6rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--text-primary); font-family: 'Cinzel', serif;" id="cust-biz-name">Lisha's 7-Star Gourmet Bistro</h1>
+        <p style="font-size: 1.1rem; color: var(--primary); margin-bottom: 1.5rem; font-family: 'Cormorant Garamond', serif; font-style: italic;" id="cust-biz-tagline">"Artisanal Coffee & Fine Dining Delights"</p>
+        
+        <div style="display: inline-flex; align-items: center; gap: 0.75rem; background: rgba(7,7,9,0.7); padding: 0.5rem 1.6rem; border-radius: 99px; border: 1px solid var(--border-color); backdrop-filter: blur(10px);">
+          <span style="font-weight: 900; font-size: 1.15rem; color: #d4af37;" id="cust-rating-badge">4.9 ★★★★★</span>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">(185 Verified Reviews)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs for Customer -->
+    <nav class="customer-nav">
+      <button class="customer-nav-btn active" onclick="showCustomerTab('menu')" id="btn-tab-menu">
+        <i class="fas fa-utensils"></i> Order Online
+      </button>
+      <button class="customer-nav-btn" onclick="showCustomerTab('review')" id="btn-tab-review">
+        <i class="fas fa-star"></i> Leave a Review
+      </button>
+      <button class="customer-nav-btn" onclick="showCustomerTab('gallery')" id="btn-tab-gallery">
+        <i class="fas fa-images"></i> Photo Gallery
+      </button>
+      <button class="customer-nav-btn" onclick="showCustomerTab('info')" id="btn-tab-info">
+        <i class="fas fa-info-circle"></i> Hours & Concierge
+      </button>
+      <button class="customer-nav-btn" style="background:#25D366; color:white; border:none;" onclick="window.open('https://api.whatsapp.com/send?phone=919880473075&text=Hello%20Lisha%27s%20Concierge!%20I%20have%20an%20inquiry.', '_blank')">
+        <i class="fab fa-whatsapp"></i> Chat Concierge
+      </button>
+    </nav>
+
+    <!-- Tab 1: Menu & Ordering -->
+    <section id="cust-view-menu">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2 style="font-size: 1.8rem; font-weight: 800; font-family:'Cinzel', serif;">Our 7-Star Fine Dining Menu</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Select your favorite items for dine-in table ordering or VIP pickup.</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('cust-cart-modal')">
+          <i class="fas fa-shopping-bag"></i> Order Selection (<span id="cust-cart-count">0</span>)
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="cust-cat-filters">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="menu-grid" id="cust-menu-items-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Tab 2: Review Form -->
+    <section id="cust-view-review" style="display: none; max-width: 600px; margin: 0 auto;">
+      <div class="card">
+        <div class="card-title">✍️ Leave Us a VIP Review</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Your feedback will appear live on our executive portal in real time.</p>
+
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-control" id="cust-rev-name" placeholder="e.g. Ananya Roy">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Star Rating</label>
+          <select class="form-control" id="cust-rev-rating">
+            <option value="5">5 Stars ★★★★★ (Exceptional 7-Star Dining)</option>
+            <option value="4">4 Stars ★★★★☆ (Great)</option>
+            <option value="3">3 Stars ★★★☆☆ (Average)</option>
+            <option value="2">2 Stars ★★☆☆☆ (Needs Work)</option>
+            <option value="1">1 Star ★☆☆☆☆ (Poor)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Platform Choice</label>
+          <select class="form-control" id="cust-rev-platform">
+            <option value="Google Business">Google Maps VIP</option>
+            <option value="Yelp">Yelp Luxe</option>
+            <option value="Direct Website">Direct Customer Portal</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Review Message</label>
+          <textarea class="form-control" id="cust-rev-text" placeholder="Share your experience..."></textarea>
+        </div>
+
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="submitCustomerReviewFromPage()">
+          Submit VIP Review
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Photo Gallery -->
+    <section id="cust-view-gallery" style="display: none;">
+      <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; font-family:'Cinzel', serif;">Photo Gallery</h2>
+      <div class="gallery-grid" id="cust-gallery-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Tab 4: Info & Hours -->
+    <section id="cust-view-info" style="display: none;">
+      <div class="grid-equal-2">
+        <div class="card">
+          <div class="card-title">📍 Location & VIP Concierge</div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;"><i class="fas fa-map-marker-alt" style="color:var(--primary);"></i> Royal Hotel Towers, 742 Evergreen Plaza, San Francisco, CA</p>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;"><i class="fas fa-phone" style="color:var(--primary);"></i> +91 9880473075</p>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);"><i class="fas fa-envelope" style="color:var(--primary);"></i> concierge@lishascafe.com</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🕒 Operating Hours</div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;" id="cust-hours-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shopping Cart Modal for Standalone Page -->
+  <div class="modal-overlay" id="cust-cart-modal">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 style="font-weight: 800;"><i class="fas fa-shopping-basket" style="color:var(--primary);"></i> VIP Order Selection</h3>
+        <button style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;" onclick="closeModal('cust-cart-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="cust-cart-body">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('cust-cart-modal')">Close</button>
+        <button class="btn-primary" onclick="submitStandaloneOrder()"><i class="fas fa-check-circle"></i> Place VIP Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Standalone Customer Page Controller
+    let currentCustomerCat = 'All';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStandalonePage();
+    });
+
+    function showCustomerTab(tabName) {
+      document.querySelectorAll('.customer-nav-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-tab-${tabName}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      ['menu', 'review', 'gallery', 'info'].forEach(t => {
+        const sec = document.getElementById(`cust-view-${t}`);
+        if (sec) sec.style.display = t === tabName ? 'block' : 'none';
+      });
+    }
+
+    function renderStandalonePage() {
+      // 1. Update Cart Count
+      const cartCountEl = document.getElementById('cust-cart-count');
+      if (cartCountEl) {
+        const count = state.cart.reduce((acc, c) => acc + c.qty, 0);
+        cartCountEl.innerText = count;
+      }
+
+      // 2. Categories Filters
+      const catFiltersEl = document.getElementById('cust-cat-filters');
+      if (catFiltersEl) {
+        const cats = ['All', 'Coffee & Drinks', 'Bakery & Pastries', 'Organic Brunch', 'Desserts & Shakes'];
+        catFiltersEl.innerHTML = cats.map(c => `
+          <button class="${currentCustomerCat === c ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setCustomerCategory('${c}')">${c}</button>
+        `).join('');
+      }
+
+      // 3. Menu Grid
+      const menuGridEl = document.getElementById('cust-menu-items-grid');
+      if (menuGridEl) {
+        const filtered = currentCustomerCat === 'All' ? state.menuItems : state.menuItems.filter(i => i.category === currentCustomerCat);
+        menuGridEl.innerHTML = filtered.map(item => `
+          <div class="menu-card">
+            <img src="${item.img}" class="menu-card-img" alt="${item.name}">
+            <div class="menu-card-body">
+              <div>
+                <span class="menu-tag">${item.dietary}</span>
+                <h3 style="font-weight: 800; font-size: 1rem; margin-bottom: 0.3rem; color:var(--text-primary);">${item.name}</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.85rem; line-clamp: 2;">${item.description}</p>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem;">
+                <span style="font-weight: 800; font-size: 1.2rem; color: var(--primary); font-family:'Cinzel', serif;">$${item.price.toFixed(2)}</span>
+                <button class="btn-primary btn-sm" onclick="addToCart(${item.id}); renderStandalonePage();">
+                  <i class="fas fa-plus"></i> Add
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 4. Cart Drawer Body
+      const cartBodyEl = document.getElementById('cust-cart-body');
+      if (cartBodyEl) {
+        if (state.cart.length === 0) {
+          cartBodyEl.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Your order selection is empty.</p>';
+        } else {
+          const subtotal = state.cart.reduce((acc, c) => acc + (c.price * c.qty), 0);
+          const tax = subtotal * 0.05;
+          const grandTotal = subtotal + tax;
+
+          cartBodyEl.innerHTML = `
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+              ${state.cart.map(c => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem; background: var(--bg-tertiary); border-radius: 8px;">
+                  <div>
+                    <div style="font-weight:700; color:var(--text-primary);">${c.name}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">$${c.price.toFixed(2)} each</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <button class="btn-secondary btn-sm" onclick="updateCartQty(${c.id}, -1); renderStandalonePage();">-</button>
+                    <span>${c.qty}</span>
+                    <button class="btn-secondary btn-sm" onclick="updateCartQty(${c.id}, 1); renderStandalonePage();">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" id="standalone-cust-name" placeholder="e.g. Ananya Roy">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Table / Suite Number</label>
+              <select class="form-control" id="standalone-order-type">
+                <option value="Dine-in (VIP Table 1)">Dine-in (VIP Table 1)</option>
+                <option value="Dine-in (VIP Table 2)">Dine-in (VIP Table 2)</option>
+                <option value="Private Lounge Pickup">Private Lounge Pickup</option>
+                <option value="Suite Delivery">Suite Delivery</option>
+              </select>
+            </div>
+
+            <div style="border-top: 1px dashed var(--border-color); padding-top: 0.75rem; font-weight:800; font-size:1.1rem; display:flex; justify-content:space-between; color:var(--primary); font-family:'Cinzel', serif;">
+              <span>Total Bill</span>
+              <span>$${grandTotal.toFixed(2)}</span>
+            </div>
+          `;
+        }
+      }
+
+      // 5. Gallery Grid
+      const galleryEl = document.getElementById('cust-gallery-grid');
+      if (galleryEl) {
+        galleryEl.innerHTML = state.gallery.map(img => `
+          <div class="gallery-item">
+            <img src="${img.url}" class="gallery-img" alt="${img.caption}">
+          </div>
+        `).join('');
+      }
+
+      // 6. Hours List
+      const hoursEl = document.getElementById('cust-hours-list');
+      if (hoursEl) {
+        hoursEl.innerHTML = state.business.operatingHours.map(h => `
+          <div style="display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px dashed var(--border-color);">
+            <span style="font-weight: 700;">${h.day}</span>
+            <span style="color: var(--text-muted);">${h.active ? h.open + ' - ' + h.close : 'Closed'}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function setCustomerCategory(c) {
+      currentCustomerCat = c;
+      renderStandalonePage();
+    }
+
+    function submitStandaloneOrder() {
+      if (state.cart.length === 0) {
+        showToast('Order selection is empty!', 'warning');
+        return;
+      }
+      const name = document.getElementById('standalone-cust-name').value || 'VIP Guest';
+      const type = document.getElementById('standalone-order-type').value || 'Dine-in';
+
+      const subtotal = state.cart.reduce((acc, c) => acc + (c.price * c.qty), 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+
+      const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      state.orders.unshift({
+        id: orderId,
+        customerName: name,
+        type: type,
+        items: [...state.cart],
+        subtotal: subtotal,
+        tax: tax,
+        total: total,
+        status: 'Received',
+        time: 'Just now'
+      });
+
+      state.cart = [];
+      saveState();
+      closeModal('cust-cart-modal');
+      renderStandalonePage();
+      showToast(`🎉 VIP Order ${orderId} sent to kitchen display! Thank you!`, 'success');
+    }
+
+    function submitCustomerReviewFromPage() {
+      const name = document.getElementById('cust-rev-name').value;
+      const rating = parseInt(document.getElementById('cust-rev-rating').value);
+      const platform = document.getElementById('cust-rev-platform').value;
+      const text = document.getElementById('cust-rev-text').value;
+
+      if (!name || !text) {
+        showToast('Please enter your name and review text', 'warning');
+        return;
+      }
+
+      const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+      state.reviews.unshift({
+        id: Date.now(),
+        reviewer: name,
+        avatar: initials || 'CU',
+        platform: platform,
+        rating: rating,
+        date: 'Just now (Customer Page)',
+        text: text,
+        replied: false,
+        replyText: '',
+        sentiment: rating >= 4 ? 'Positive' : 'Negative'
+      });
+
+      saveState();
+      showToast('✨ Review submitted successfully! Thank you.', 'success');
+      showCustomerTab('menu');
+    }
+  </script>
+</body>
+</html>

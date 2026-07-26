@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="amber">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisha's 7-Star Bistro & Lounge | Executive Management Portal</title>
+  <!-- Google Fonts: Cinzel + Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">L</div>
+        <div>
+          <div class="brand-title">LishaBiz</div>
+          <div class="brand-subtitle">7-Star Hotel Edition</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Workspace</div>
+        
+        <a class="nav-item active" data-tab="dashboard">
+          <div class="nav-item-content"><i class="fas fa-chart-pie"></i> <span>Dashboard</span></div>
+        </a>
+        
+        <a class="nav-item" data-tab="profile">
+          <div class="nav-item-content"><i class="fas fa-store"></i> <span>Hotel Profile</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="customermenu">
+          <div class="nav-item-content"><i class="fas fa-utensils"></i> <span>7-Star Dining Menu</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="kitchenorders">
+          <div class="nav-item-content"><i class="fas fa-concierge-bell"></i> <span>Kitchen Orders (KDS)</span></div>
+          <span class="nav-badge warning" id="sidebar-order-badge">0</span>
+        </a>
+
+        <a class="nav-item" onclick="window.open('customer.html', '_blank')">
+          <div class="nav-item-content"><i class="fas fa-external-link-alt"></i> <span>Open Customer Page ↗</span></div>
+          <span class="nav-badge success">7-Star</span>
+        </a>
+        
+        <a class="nav-item" data-tab="socials">
+          <div class="nav-item-content"><i class="fas fa-share-alt"></i> <span>Social Media Hub</span></div>
+        </a>
+
+        <div class="nav-section-title">Reputation & Growth</div>
+
+        <a class="nav-item" data-tab="reviews">
+          <div class="nav-item-content"><i class="fas fa-star"></i> <span>Reviews Manager</span></div>
+          <span class="nav-badge">4.9★</span>
+        </a>
+
+        <a class="nav-item" data-tab="kiosk">
+          <div class="nav-item-content"><i class="fas fa-mobile-alt"></i> <span>Public Review Kiosk</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="competitors">
+          <div class="nav-item-content"><i class="fas fa-bullseye"></i> <span>Competitor Radar</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="campaigns">
+          <div class="nav-item-content"><i class="fas fa-paper-plane"></i> <span>Social Campaigns</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="gallery">
+          <div class="nav-item-content"><i class="fas fa-images"></i> <span>Image Gallery</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="qr">
+          <div class="nav-item-content"><i class="fas fa-qrcode"></i> <span>QR Studio</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="analytics">
+          <div class="nav-item-content"><i class="fas fa-chart-line"></i> <span>Analytics</span></div>
+        </a>
+
+        <div class="nav-section-title">Operations & Settings</div>
+
+        <a class="nav-item" data-tab="tasks">
+          <div class="nav-item-content"><i class="fas fa-tasks"></i> <span>Tasks & Reminders</span></div>
+          <span class="nav-badge warning">1</span>
+        </a>
+
+        <a class="nav-item" data-tab="notifications">
+          <div class="nav-item-content"><i class="fas fa-bell"></i> <span>Notifications</span></div>
+          <span class="nav-badge danger">1</span>
+        </a>
+
+        <a class="nav-item" data-tab="datamanager">
+          <div class="nav-item-content"><i class="fas fa-database"></i> <span>Dynamic Data Inspector</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="settings">
+          <div class="nav-item-content"><i class="fas fa-sliders-h"></i> <span>UI Config Studio</span></div>
+        </a>
+
+        <a class="nav-item" data-tab="auth">
+          <div class="nav-item-content"><i class="fas fa-user-lock"></i> <span>Auth Portal</span></div>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Switcher Trigger -->
+      <div class="sidebar-footer" onclick="toggleUserSwitcherMenu()">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" id="current-user-avatar" class="user-avatar" alt="User">
+        <div class="user-info">
+          <div class="user-name" id="current-user-name">Lisha Naik</div>
+          <div class="user-role" id="current-user-role">Proprietor</div>
+        </div>
+        <i class="fas fa-chevron-up" style="font-size: 0.75rem; color: var(--text-muted);"></i>
+      </div>
+
+      <!-- User Role Login Switcher Dropdown -->
+      <div class="user-switcher-menu" id="user-switcher-dropdown">
+        <div style="padding: 0.5rem 1rem; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Switch Executive Profile</div>
+        <div class="user-switch-option" onclick="switchUserRole('lisha')">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" style="width:30px; height:30px; border-radius:50%;">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 800;">Lisha Naik</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Proprietor & Director</div>
+          </div>
+        </div>
+        <div class="user-switch-option" onclick="switchUserRole('vikram')">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" style="width:30px; height:30px; border-radius:50%;">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 800;">Vikram Mehta</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">General Manager</div>
+          </div>
+        </div>
+        <div class="user-switch-option" onclick="switchUserRole('priya')">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" style="width:30px; height:30px; border-radius:50%;">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 800;">Priya Patel</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Executive Sommelier</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+      <!-- Top Sticky Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="global-search" class="search-input" placeholder="Search menu items, orders, reviews...">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Standalone Customer Page Button -->
+          <button class="btn-primary btn-sm" onclick="window.open('customer.html', '_blank')">
+            <i class="fas fa-external-link-alt"></i> Standalone Customer Page ↗
+          </button>
+
+          <!-- Accent Theme Palette Picker -->
+          <div style="display: flex; gap: 0.4rem; align-items: center; background: var(--bg-tertiary); padding: 0.35rem 0.6rem; border-radius: 99px; border: 1px solid var(--border-color);" title="7-Star Theme Palette">
+            <div class="accent-swatch" style="background: #d4af37;" onclick="setAccentTheme('amber')" title="7-Star Champagne Gold"></div>
+            <div class="accent-swatch" style="background: #10b981;" onclick="setAccentTheme('emerald')" title="Emerald"></div>
+            <div class="accent-swatch" style="background: #a855f7;" onclick="setAccentTheme('violet')" title="Royal Violet"></div>
+            <div class="accent-swatch" style="background: #f43f5e;" onclick="setAccentTheme('rose')" title="Crimson Rose"></div>
+            <div class="accent-swatch" style="background: #06b6d4;" onclick="setAccentTheme('cyan')" title="Sapphire Cyan"></div>
+          </div>
+
+          <!-- Dark/Light Theme Combination Switcher -->
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <i class="fas fa-sun"></i>
+          </button>
+
+          <!-- Notifications Bell -->
+          <button class="icon-btn" onclick="switchTab('notifications')" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+
+          <!-- Business Selector Dropdown Badge -->
+          <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-tertiary); padding: 0.4rem 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 0.85rem; font-weight: 800;">
+            <i class="fas fa-crown" style="color: var(--primary);"></i>
+            <span>Lisha's 7-Star Bistro</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <section class="content-body" id="view-container">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Direct WhatsApp Customer Chat Widget -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-chat-box" id="whatsapp-box">
+      <div style="background: #075E54; color: white; padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+        <i class="fab fa-whatsapp" style="font-size: 1.6rem;"></i>
+        <div>
+          <div style="font-weight: 800; font-size: 0.9rem;">VIP Concierge Support</div>
+          <div style="font-size: 0.75rem; opacity: 0.85;">Connected to +91 9880473075</div>
+        </div>
+      </div>
+      <div style="padding: 1rem; background: var(--bg-tertiary); font-size: 0.85rem; color: var(--text-secondary);">
+        <p>👋 Welcome to Lisha's 7-Star Bistro! Need assistance with VIP reservations or chef specials? Chat with our Concierge!</p>
+      </div>
+      <div style="padding: 0.85rem; background: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <button class="btn-primary" style="background: #25D366; color: white; width: 100%; justify-content: center; border: none;" onclick="window.open('https://api.whatsapp.com/send?phone=919880473075&text=Hello%20Lisha%27s%20Concierge!%20I%20have%20an%20inquiry.', '_blank')">
+          <i class="fab fa-whatsapp"></i> Start WhatsApp Chat
+        </button>
+      </div>
+    </div>
+
+    <button class="whatsapp-btn" onclick="toggleWhatsAppChat()" title="Chat on WhatsApp (+91 9880473075)">
+      <i class="fab fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
