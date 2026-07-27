@@ -1,6 +1,7 @@
 /**
  * Local Business Digital Presence & Reputation Manager
  * 7-Star Michelin Luxury Hotel & Restaurant State Engine
+ * Includes Excel (.CSV) and Notepad (.TXT) Export System
  */
 
 // BroadcastChannel for Real-Time Instant Cross-Tab Sync
@@ -280,6 +281,78 @@ function updateOrderBadge() {
     const activeOrders = state.orders.filter(o => o.status !== 'Completed').length;
     badge.innerText = activeOrders;
   }
+}
+
+/* ==========================================================================
+   EXCEL (.CSV) & NOTEPAD (.TXT) EXPORT SYSTEM
+   ========================================================================== */
+function downloadFile(content, fileName, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+function exportOrdersToExcel() {
+  let csv = "Order ID,Customer Name,Order Type,Items Summary,Subtotal ($),Tax ($),Total ($),Status,Time\n";
+  state.orders.forEach(o => {
+    const itemNames = o.items.map(i => `${i.qty}x ${i.name}`).join('; ');
+    csv += `"${o.id}","${o.customerName}","${o.type}","${itemNames}",${o.subtotal.toFixed(2)},${o.tax.toFixed(2)},${o.total.toFixed(2)},"${o.status}","${o.time}"\n`;
+  });
+  downloadFile(csv, "lisha_cafe_orders_excel.csv", "text/csv;charset=utf-8;");
+  showToast("📊 Orders exported to Excel (.CSV) spreadsheet file!", "success");
+}
+
+function exportReviewsToExcel() {
+  let csv = "Review ID,Reviewer Name,Platform,Rating (Stars),Date,Review Text,Replied,Reply Text,Sentiment\n";
+  state.reviews.forEach(r => {
+    const cleanText = (r.text || '').replace(/"/g, '""');
+    const cleanReply = (r.replyText || '').replace(/"/g, '""');
+    csv += `${r.id},"${r.reviewer}","${r.platform}",${r.rating},"${r.date}","${cleanText}",${r.replied},"${cleanReply}","${r.sentiment}"\n`;
+  });
+  downloadFile(csv, "lisha_cafe_reviews_excel.csv", "text/csv;charset=utf-8;");
+  showToast("📊 Reviews exported to Excel (.CSV) spreadsheet file!", "success");
+}
+
+function exportToNotepadTXT() {
+  let txt = `=====================================================\n`;
+  txt += `  LISHA'S 7-STAR GOURMET BISTRO & LOUNGE - REPORT   \n`;
+  txt += `  Generated: ${new Date().toLocaleString()}\n`;
+  txt += `=====================================================\n\n`;
+  
+  txt += `--- BUSINESS PROFILE ---\n`;
+  txt += `Name: ${state.business.name}\n`;
+  txt += `Tagline: ${state.business.tagline}\n`;
+  txt += `Address: ${state.business.address}\n`;
+  txt += `Phone: ${state.ownerPhone}\n`;
+  txt += `Email: ${state.business.email}\n\n`;
+
+  txt += `--- REVENUE & KITCHEN ORDERS (${state.orders.length} total) ---\n`;
+  state.orders.forEach(o => {
+    txt += `Order #${o.id} | ${o.customerName} | ${o.type} | Total: $${o.total.toFixed(2)} | Status: ${o.status}\n`;
+    o.items.forEach(i => txt += `   - ${i.qty}x ${i.name} ($${i.price.toFixed(2)})\n`);
+  });
+  txt += `\n`;
+
+  txt += `--- CUSTOMER REVIEWS (${state.reviews.length} total) ---\n`;
+  state.reviews.forEach(r => {
+    txt += `[${'★'.repeat(r.rating)}] ${r.reviewer} (${r.platform}): "${r.text}"\n`;
+    if (r.replied) txt += `   Owner Response: ${r.replyText}\n`;
+  });
+  txt += `\n`;
+
+  txt += `--- OPERATIONAL TASKS ---\n`;
+  state.tasks.forEach(t => {
+    txt += `[${t.status}] ${t.title} (Priority: ${t.priority}, Due: ${t.dueDate})\n`;
+  });
+
+  downloadFile(txt, "lisha_cafe_report_notepad.txt", "text/plain;charset=utf-8;");
+  showToast("📝 Business report saved to Notepad (.TXT) file!", "success");
 }
 
 function resetStateToDefault() {
@@ -695,7 +768,8 @@ function renderKitchenOrdersView() {
         <p class="page-subtitle">Live order queue from customer portal and digital dining menu.</p>
       </div>
       <div class="quick-actions-bar">
-        <button class="btn-primary" onclick="switchTab('customermenu')"><i class="fas fa-plus"></i> New Menu Order</button>
+        <button class="btn-primary" onclick="exportOrdersToExcel()"><i class="fas fa-file-excel"></i> Export Orders to Excel (.CSV)</button>
+        <button class="btn-secondary" onclick="exportToNotepadTXT()"><i class="fas fa-file-alt"></i> Export Summary (.TXT)</button>
         <button class="btn-secondary btn-sm">Total Revenue: $${totalSales.toFixed(2)}</button>
       </div>
     </div>
@@ -760,8 +834,9 @@ function renderDashboardView() {
         <p class="page-subtitle">Logged in as <strong>${state.user.role}</strong> for ${state.business.name}.</p>
       </div>
       <div class="quick-actions-bar">
-        <button class="btn-primary" onclick="window.open('customer.html', '_blank')"><i class="fas fa-external-link-alt"></i> Standalone Customer Page ↗</button>
-        <button class="btn-secondary" onclick="switchTab('qr')"><i class="fas fa-qrcode"></i> Generate QR Standee</button>
+        <button class="btn-primary" onclick="exportOrdersToExcel()"><i class="fas fa-file-excel"></i> Export Excel (.CSV)</button>
+        <button class="btn-secondary" onclick="exportToNotepadTXT()"><i class="fas fa-file-alt"></i> Export Notepad (.TXT)</button>
+        <button class="btn-secondary" onclick="window.open('customer.html', '_blank')"><i class="fas fa-external-link-alt"></i> Customer Page ↗</button>
       </div>
     </div>
 
@@ -844,7 +919,10 @@ function renderDashboardView() {
       <div class="card">
         <div class="card-title">
           <span><i class="fas fa-stream" style="color: var(--primary); margin-right: 0.5rem;"></i> Live VIP Guest Reviews Stream</span>
-          <button class="btn-secondary btn-sm" onclick="switchTab('reviews')">View All</button>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-secondary btn-sm" onclick="exportReviewsToExcel()"><i class="fas fa-file-excel"></i> Export Reviews</button>
+            <button class="btn-secondary btn-sm" onclick="switchTab('reviews')">View All</button>
+          </div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 1rem;">
           ${state.reviews.map(r => `
@@ -880,9 +958,12 @@ function renderDashboardView() {
         </div>
 
         <div class="card" style="background: var(--gold-gradient); color: #070709;">
-          <h3 style="font-size: 1.1rem; font-weight: 900; margin-bottom: 0.4rem; font-family:'Cinzel', serif;">Real-Time Sync Active ⚡</h3>
-          <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 1rem; font-weight:600;">Open customer.html in a second window to test instant order & review transmission!</p>
-          <button class="btn-secondary btn-sm" style="background: #070709; color: var(--primary); border: none;" onclick="window.open('customer.html', '_blank')">Open Customer Page ↗</button>
+          <h3 style="font-size: 1.1rem; font-weight: 900; margin-bottom: 0.4rem; font-family:'Cinzel', serif;">Save Data to System 💾</h3>
+          <p style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 1rem; font-weight:600;">Download all orders, reviews, and reports to your computer in Excel (.CSV) or Notepad (.TXT) formats!</p>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-secondary btn-sm" style="background: #070709; color: var(--primary); border: none;" onclick="exportOrdersToExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+            <button class="btn-secondary btn-sm" style="background: #070709; color: white; border: none;" onclick="exportToNotepadTXT()"><i class="fas fa-file-alt"></i> Notepad</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1018,18 +1099,20 @@ function submitCustomerPortalReview() {
 }
 
 /* ==========================================================================
-   MODULE: DYNAMIC DATA INSPECTOR & LIVE JSON MANAGER
+   MODULE: DYNAMIC DATA INSPECTOR & LIVE EXPORT SYSTEM
    ========================================================================== */
 function renderDataManagerView() {
   return `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Dynamic Data Inspector & Live Engine 💾</h1>
-        <p class="page-subtitle">Inspect raw database, export JSON backups, or modify live records in real time.</p>
+        <h1 class="page-title">Dynamic Data Inspector & System Saver 💾</h1>
+        <p class="page-subtitle">Export all orders and reviews to Excel (.CSV) or Notepad (.TXT) files saved directly to your computer.</p>
       </div>
-      <div style="display: flex; gap: 0.5rem;">
-        <button class="btn-primary" onclick="exportDataJSON()"><i class="fas fa-download"></i> Export Database JSON</button>
-        <button class="btn-secondary" onclick="resetStateToDefault()"><i class="fas fa-undo"></i> Reset State</button>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="exportOrdersToExcel()"><i class="fas fa-file-excel"></i> Export Orders to Excel (.CSV)</button>
+        <button class="btn-secondary" onclick="exportReviewsToExcel()"><i class="fas fa-table"></i> Export Reviews to Excel</button>
+        <button class="btn-secondary" onclick="exportToNotepadTXT()"><i class="fas fa-file-alt"></i> Export Notepad Report (.TXT)</button>
+        <button class="btn-secondary" onclick="exportDataJSON()"><i class="fas fa-download"></i> JSON Backup</button>
       </div>
     </div>
 
@@ -1046,12 +1129,9 @@ function renderDataManagerView() {
 }
 
 function exportDataJSON() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
-  const link = document.createElement('a');
-  link.href = dataStr;
-  link.download = "lisha_biz_database_backup.json";
-  link.click();
-  showToast('Database JSON backup downloaded!', 'success');
+  const dataStr = JSON.stringify(state, null, 2);
+  downloadFile(dataStr, "lisha_cafe_database_backup.json", "application/json");
+  showToast('Database JSON backup saved to your system!', 'success');
 }
 
 function saveRawJSONEditor() {
@@ -1504,7 +1584,10 @@ function renderReviewsView() {
         <h1 class="page-title">Customer Reviews & Reputation</h1>
         <p class="page-subtitle">Monitor, filter, and reply to reviews across platforms with AI assistance.</p>
       </div>
-      <button class="btn-primary" onclick="openModal('add-review-modal')"><i class="fas fa-plus"></i> Add Manual Review</button>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn-primary" onclick="exportReviewsToExcel()"><i class="fas fa-file-excel"></i> Export Reviews to Excel (.CSV)</button>
+        <button class="btn-secondary" onclick="openModal('add-review-modal')"><i class="fas fa-plus"></i> Add Manual Review</button>
+      </div>
     </div>
 
     <div class="stats-grid">
@@ -1864,7 +1947,10 @@ function renderAnalyticsView() {
         <h1 class="page-title">Analytics & Insights</h1>
         <p class="page-subtitle">Track profile traffic, rating distributions, and traffic channels.</p>
       </div>
-      <button class="btn-primary" onclick="openExecutiveReportModal()"><i class="fas fa-file-pdf"></i> Export Executive PDF Report</button>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn-primary" onclick="exportOrdersToExcel()"><i class="fas fa-file-excel"></i> Export Orders Excel</button>
+        <button class="btn-secondary" onclick="exportToNotepadTXT()"><i class="fas fa-file-alt"></i> Export Notepad TXT</button>
+      </div>
     </div>
 
     <div class="grid-2-cols">
@@ -1905,10 +1991,6 @@ function renderAnalyticsView() {
 }
 
 function setupAnalyticsCharts() {}
-
-function openExecutiveReportModal() {
-  openModal('report-modal');
-}
 
 /* ==========================================================================
    MODULE 8: TASK MANAGER & REMINDERS
